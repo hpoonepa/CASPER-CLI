@@ -10,23 +10,14 @@ This framework integrates multiple features important for RPA + Cas12a design an
 
 ## Installation
 
-### From PyPI (Recommended)
-```bash
-pip install casper-bio
-```
-
 ### From Source
 ```bash
 git clone https://github.com/nishhc/CASPER.git
 cd CASPER
 pip install -e .
-```
-
-### Development Installation
-```bash
-git clone https://github.com/nishhc/CASPER.git
-cd CASPER
-pip install -e ".[dev]"
+conda create --name casper-bio
+conda activate casper-bio
+pip install -r requirements.txt
 ```
 
 ---
@@ -37,6 +28,7 @@ pip install -e ".[dev]"
 Run the complete CASPER pipeline with a target FASTA file:
 
 ```bash
+
 casper --target-fasta target.fasta
 ```
 
@@ -245,35 +237,7 @@ CASPER evaluates a wide range of features to rank candidate primer–crRNA pairs
 CASPER’s scoring framework is built on weights derived from experimental RPA–CRISPR-Cas12a designs reported in prior research. Each feature is assigned an importance value based on how strongly it influenced successful amplification and detection in these studies.
 
 Currently, CASPER uses these predetermined weights to evaluate candidate primer–crRNA pairs, ensuring that the scoring reflects patterns validated in published literature.
-Our predetermined weights are as follows
-```
-    "crrna_offtarget_mm_imp": 0.1096,
-    "fp_offtarget_mm_imp":    0.1005,
-    "rp_offtarget_mm_imp":    0.1005,
 
-    "fp_3p_self_run":         0.0593,
-    "rp_3p_self_run":         0.0593,
-    "fp_rp_3p_cross_run":     0.0593,
-
-    "fp_self_dimer_pct":      0.0365,
-    "rp_self_dimer_pct":      0.0365,
-    "fp_rp_cross_dimer_pct":  0.0365,
-    "fp_gc_pct":              0.0228,
-    "rp_gc_pct":              0.0228,
-    "amplicon_gc_pct":        0.0228,
-
-    "seed_max_run":           0.0319,
-    "seed_gc_pct":            0.0228,
-    "guide_mfe_kcal":         0.0136,
-    "guide_seed_unpaired_frac": 0.0274,
-
-    "delta_tm_C":             0.0913,
-    "fp_tm_C":                0.0274,
-    "rp_tm_C":                0.0274,
-
-    "overlap_protospacer":    0.0182,
-    "overlap_pam":            0.0182,
-```
 
 We are also developing a feature that will allow users to customize or adjust weights based on their own experimental datasets—making CASPER adaptable to diverse targets, conditions, and research goals.
 ---
