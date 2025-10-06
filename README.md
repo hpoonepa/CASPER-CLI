@@ -8,6 +8,168 @@ This framework integrates multiple features important for RPA + Cas12a design an
 
 ---
 
+## Installation
+
+### From PyPI (Recommended)
+```bash
+pip install casper-bio
+```
+
+### From Source
+```bash
+git clone https://github.com/nishhc/CASPER.git
+cd CASPER
+pip install -e .
+```
+
+### Development Installation
+```bash
+git clone https://github.com/nishhc/CASPER.git
+cd CASPER
+pip install -e ".[dev]"
+```
+
+---
+
+## Quick Start
+
+### Full Pipeline
+Run the complete CASPER pipeline with a target FASTA file:
+
+```bash
+casper --target-fasta target.fasta
+```
+
+This will:
+1. Generate primer pairs from the target sequence
+2. Filter based on GC content and other criteria
+3. Calculate all features
+4. Rank primer pairs
+5. Output results to the `output/` directory
+
+### Using Existing Primers
+If you already have primer pairs, you can skip generation:
+
+```bash
+casper --target-fasta target.fasta --input-csv existing_primers.csv
+```
+
+### Custom Output Directory
+```bash
+casper --target-fasta target.fasta --output-dir my_results/
+```
+
+---
+
+## Command-Line Tools
+
+CASPER provides several specialized commands for different stages of the pipeline:
+
+### 1. Generate Primer Pairs
+```bash
+casper-generate --target-fasta target.fasta --output pairs.csv
+```
+
+Options:
+- `--min-primer-length`: Minimum primer length (default: 18)
+- `--max-primer-length`: Maximum primer length (default: 25)
+- `--min-amplicon-length`: Minimum amplicon length (default: 70)
+- `--max-amplicon-length`: Maximum amplicon length (default: 200)
+
+### 2. Filter Primers
+```bash
+casper-filter --input pairs.csv --output filtered.csv
+```
+
+Options:
+- `--min-gc`: Minimum GC content (default: 30)
+- `--max-gc`: Maximum GC content (default: 70)
+
+### 3. Calculate Features
+```bash
+casper-features --input filtered.csv --output features.csv
+```
+
+Calculate specific features:
+```bash
+casper-features --input filtered.csv --features gc_content tm_analysis --output features.csv
+```
+
+### 4. Rank Primers
+```bash
+casper-rank --input features.csv --output ranked.csv --num-sets 10
+```
+
+### 5. Predict Performance
+```bash
+casper-predict --input features.csv --threshold 0.5
+```
+
+Save predictions to file:
+```bash
+casper-predict --input features.csv --output predictions.json
+```
+
+---
+
+## Python API
+
+You can also use CASPER programmatically:
+
+```python
+from casper import SequenceData, PairGenerator, PrimerFilter, FeatureCalculator, Ranker
+
+# Load target sequence
+sequence_data = SequenceData("target.fasta")
+sequence_data.preprocess()
+
+# Generate primer pairs
+generator = PairGenerator(sequence_data)
+generator.generate_primers_pairs(
+    sequence_data.sequence,
+    primer_len=[18, 25],
+    amplicon_len=[70, 200],
+    crrnalen=[17, 24]
+)
+generator.to_csv("pairs.csv")
+
+# Filter primers
+filter_obj = PrimerFilter("pairs.csv")
+filtered = filter_obj.run([30, 70])  # GC content range
+filtered.to_csv("filtered.csv", index=False)
+
+# Calculate features
+features = FeatureCalculator("filtered.csv")
+features.compute_all_features()
+features.to_csv("features.csv")
+
+# Rank primers
+ranker = Ranker("features.csv")
+ranker.rank()
+ranker.to_csv("ranked.csv", num_sets=10)
+```
+
+---
+
+## Configuration
+
+Create a `config.ini` file to customize default parameters:
+
+```ini
+[FEATURES]
+MIN_PRIMER_LENGTH = 18
+MAX_PRIMER_LENGTH = 25
+MIN_AMPLICON_LENGTH = 70
+MAX_AMPLICON_LENGTH = 200
+MIN_CRRNA_LENGTH = 17
+MAX_CRRNA_LENGTH = 24
+MIN_GC_CONTENT = 30
+MAX_GC_CONTENT = 70
+NUM_SETS = 10
+```
+
+---
+
 ## Features
 
 CASPER evaluates a wide range of features to rank candidate primer–crRNA pairs.  

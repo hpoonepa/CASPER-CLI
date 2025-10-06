@@ -26,6 +26,16 @@ share/python-wheels/
 *.egg
 MANIFEST
 
+# CASPER specific
+output/
+test_output/
+*.fasta
+*.csv
+ranked.csv
+filtered_sequences.csv
+pairs.csv
+output_with_features.csv
+
 # PyInstaller
 #  Usually these files are written by a python script from a template
 #  before PyInstaller builds the exe, so as to inject date/other infos into it.

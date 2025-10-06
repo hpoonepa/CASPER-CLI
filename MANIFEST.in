@@ -1,0 +1,10 @@
+include README.md
+include LICENSE
+include config.ini
+recursive-include casper *.py
+recursive-include casper/ranking/weights *.csv
+recursive-include casper/ranking/weights *.py
+exclude __pycache__/
+exclude *.pyc
+exclude .DS_Store
+exclude test_*
